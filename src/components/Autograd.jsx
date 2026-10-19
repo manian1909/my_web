@@ -313,7 +313,7 @@ export function AutogradDemo() {
             <li key={c.name} className={c.ok ? 'is-ok' : 'is-bad'}>
               <span>∂f/∂{c.name} = {fmt(c.analytic)}</span>
               <span className="dim">numeric {fmt(c.numeric)}</span>
-              <b aria-label={c.ok ? 'matches' : 'mismatch'}>{c.ok ? '✓' : '✗'}</b>
+              <b aria-label={c.ok ? 'matches' : 'mismatch'}>{c.ok ? '✓' : '✗'}</b> {/* taste-skill-ignore: check marks inside the autograd fragment */}
             </li>
           ))}
         </ul>

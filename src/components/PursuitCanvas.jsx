@@ -8,10 +8,11 @@ const MAX_SPEED = 260 // px/s
 const MAX_ACCEL = 520
 const TRAIL = 46
 
-function readColors() {
-  const cs = getComputedStyle(document.documentElement)
+// Colours come from the host element, so the hero can set its own sim palette.
+function readColors(el) {
+  const cs = getComputedStyle(el)
   const get = (n) => cs.getPropertyValue(n).trim()
-  return { ink: get('--sim-ink'), dim: get('--sim-dim'), accent: get('--accent-text') }
+  return { ink: get('--sim-ink'), dim: get('--sim-dim'), accent: get('--sim-accent') || get('--accent-text') }
 }
 
 export function PursuitCanvas({ hudRef }) {
@@ -24,7 +25,7 @@ export function PursuitCanvas({ hudRef }) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let w = 0
     let h = 0
-    let colors = readColors()
+    let colors = readColors(host)
     let raf = 0
     let running = false
     let last = 0
@@ -229,7 +230,7 @@ export function PursuitCanvas({ hudRef }) {
     ro.observe(host)
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()))
     io.observe(host)
-    const mo = new MutationObserver(() => (colors = readColors()))
+    const mo = new MutationObserver(() => (colors = readColors(host)))
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     window.addEventListener('pointermove', onMove, { passive: true })
 

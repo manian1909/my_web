@@ -6,26 +6,49 @@ import { RoleMatch } from './RoleMatch'
 import { GithubPulse } from './GithubPulse'
 import { matchesLens, useLens } from '../lens'
 import { ArrowUpRight } from './Icons'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
-function Feature({ item, index }) {
+// Where each project stands, written as one plain line under its title.
+const byline = (item) => {
+  const at = item.kind === 'Project' ? item.org : `${item.kind}, ${item.org}`
+  return [at, item.when].filter(Boolean).join(' · ')
+}
+
+function Feature({ item }) {
   const { lens, setLens } = useLens()
   const lit = matchesLens(lens, item.stack)
+  const still = useReducedMotion()
   return (
-    <Reveal as="article" className={`feature ${lens && !lit ? 'is-dim' : ''}`} id={item.id}>
-      <div className="feature-text">
-        <div className="feature-meta">
-          <span className="feature-index mono">{String(index + 1).padStart(2, '0')}</span>
-          <span className="kind">{item.kind}</span>
-          <span className="mono dim">{[item.org, item.when].filter(Boolean).join(' · ')}</span>
+    <article className={`feature feature-${item.id} ${lens && !lit ? 'is-dim' : ''}`} id={item.id} aria-labelledby={`${item.id}-title`}>
+      <Reveal className="feature-visual" delay={120}>
+        <div className="feature-ui" data-ui>
+          <Diagram diagram={item.diagram} />
         </div>
-        <h3>{item.title}</h3>
-        <p className="feature-summary">{item.summary}</p>
-        <ul className="points">
+      </Reveal>
+      <div className="feature-text">
+        {item.media && (
+          <Reveal as="figure" className="feature-media">
+            <video autoPlay={!still} muted loop playsInline preload="metadata" poster={item.media.poster} width="854" height="480" aria-hidden="true">
+              <source src={item.media.src} type="video/webm" />
+            </video>
+            <figcaption>{item.media.caption}</figcaption>
+          </Reveal>
+        )}
+        <Reveal as="h3" id={`${item.id}-title`}>
+          {item.title}
+        </Reveal>
+        <Reveal as="p" className="feature-by" delay={60}>
+          {byline(item)}
+        </Reveal>
+        <Reveal as="p" className="feature-summary" delay={90}>
+          {item.summary}
+        </Reveal>
+        <Reveal as="ul" className="points" delay={140}>
           {item.points.map((p) => (
             <li key={p}>{p}</li>
           ))}
-        </ul>
-        <div className="feature-foot">
+        </Reveal>
+        <Reveal className="feature-foot" delay={180}>
           <ul className="tags" aria-label="Technologies">
             {item.stack.map((s) => (
               <li key={s}>
@@ -37,15 +60,12 @@ function Feature({ item, index }) {
           </ul>
           {item.href && (
             <a className="link" href={item.href} target="_blank" rel="noreferrer">
-              Visit {item.org} <ArrowUpRight />
+              {item.linkText || `Visit ${item.org}`} <ArrowUpRight />
             </a>
           )}
-        </div>
+        </Reveal>
       </div>
-      <div className="feature-visual">
-        <Diagram diagram={item.diagram} />
-      </div>
-    </Reveal>
+    </article>
   )
 }
 
@@ -55,8 +75,8 @@ function LensBar() {
   const shown = [...featured.map((f) => f.stack), ...more.map((m) => [m.meta])].filter((l) => matchesLens(lens, l)).length
   return (
     <div className="lens-bar" role="status">
-      <span className="mono">
-        Showing work that uses <b>{lens}</b> · {shown} {shown === 1 ? 'project' : 'projects'}
+      <span>
+        Showing work that uses <b>{lens}</b>: {shown} {shown === 1 ? 'project' : 'projects'}
       </span>
       <button type="button" className="chip-btn" onClick={() => setLens(lens)}>
         Clear
@@ -65,55 +85,95 @@ function LensBar() {
   )
 }
 
-function MoreCard({ m, i }) {
+function MoreRow({ m, i }) {
   const { lens } = useLens()
   return (
-    <Reveal as="article" className={`more-card ${lens && !matchesLens(lens, [m.meta]) ? 'is-dim' : ''}`} delay={i * 70}>
-      <span className="mono dim">{m.meta}</span>
+    <Reveal as="li" className={`more-row ${lens && !matchesLens(lens, [m.meta]) ? 'is-dim' : ''}`} delay={i * 70}>
       <h4>{m.title}</h4>
-      <p>{m.text}</p>
+      <p className="more-meta">{m.meta}</p>
+      <p className="more-text">{m.text}</p>
     </Reveal>
   )
 }
 
 export function Work() {
   return (
-    <section className="section wrap" id="work" aria-labelledby="work-title">
-      <div className="section-head">
-        <span className="label">Selected work</span>
+    <>
+      <section className="section wrap work" id="work" aria-labelledby="work-title">
         <Reveal as="h2" className="section-title" id="work-title">
-          What I&rsquo;ve built, and what it does.
+          Selected work
         </Reveal>
-      </div>
 
-      <LensBar />
-      <div className="features">
-        {featured.map((item, i) => (
-          <Feature key={item.id} item={item} index={i} />
-        ))}
-      </div>
+        <LensBar />
+        <div className="features">
+          {featured.map((item) => (
+            <Feature key={item.id} item={item} />
+          ))}
+        </div>
 
-      <h3 className="subhead">Also</h3>
-      <div className="more">
-        {more.map((m, i) => (
-          <MoreCard key={m.title} m={m} i={i} />
-        ))}
-      </div>
+        <div className="more-block">
+          <Reveal as="h3" className="block-title">
+            Also built
+          </Reveal>
+          <ul className="more">
+            {more.map((m, i) => (
+              <MoreRow key={m.title} m={m} i={i} />
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <h3 className="subhead">Does my work fit your role?</h3>
-      <Reveal>
-        <RoleMatch />
-      </Reveal>
+      <section className="section lab" id="lab" aria-labelledby="lab-title">
+        <div className="wrap">
+          <Reveal as="h2" className="section-title" id="lab-title">
+            Try it yourself
+          </Reveal>
 
-      <h3 className="subhead">Live from GitHub</h3>
-      <GithubPulse />
+          <div className="lab-row">
+            <div className="lab-text">
+              <Reveal as="h3" className="block-title">
+                Does my work fit your role?
+              </Reveal>
+              <Reveal as="p" delay={60}>
+                Paste a job description and my projects are ranked by how well they line up with it, with a plain list of what
+                isn&rsquo;t covered. It runs in your browser; nothing is uploaded.
+              </Reveal>
+            </div>
+            <Reveal className="lab-ui" delay={120}>
+              <RoleMatch />
+            </Reveal>
+          </div>
 
-      <h3 className="subhead" id="shell">
-        Try it: a tiny shell
-      </h3>
-      <Reveal>
-        <Terminal />
-      </Reveal>
-    </section>
+          <div className="lab-row is-flipped" id="shell">
+            <div className="lab-text">
+              <Reveal as="h3" className="block-title">
+                A tiny shell
+              </Reveal>
+              <Reveal as="p" delay={60}>
+                A JavaScript re-creation of my Unix-like shell in C. Same idea: redirection, aliases, and foreground and background
+                jobs. Type <code>help</code> to start.
+              </Reveal>
+            </div>
+            <Reveal className="lab-ui" delay={120}>
+              <Terminal />
+            </Reveal>
+          </div>
+
+          <div className="lab-row gh-row">
+            <div className="lab-text">
+              <Reveal as="h3" className="block-title">
+                Live from GitHub
+              </Reveal>
+              <Reveal as="p" delay={60}>
+                My most recently updated public repositories, fetched from GitHub as the page loads.
+              </Reveal>
+            </div>
+            <Reveal className="gh-list" delay={120}>
+              <GithubPulse />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

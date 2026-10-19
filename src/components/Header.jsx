@@ -12,27 +12,27 @@ const sections = [
   { id: 'contact', label: 'Contact' },
 ]
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
-
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const active = useScrollSpy(sections.map((s) => s.id), 0.5)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    // The bar sits on the hero's colour field until the hero has scrolled away.
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight - 72)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="header-pill">
+      <div className="header-bar">
         <a href="#top" className="brand" aria-label="Himank Singhvi, back to top">
-          <span className="brand-mark" aria-hidden="true">
-            HS
-          </span>
-          <span className="brand-name">Himank Singhvi</span>
+          {profile.name}
         </a>
         <nav className="nav" aria-label="Primary">
           {sections.map((s) => (
@@ -46,9 +46,6 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <button type="button" className="header-k" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Open command menu">
-          <kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd>
-        </button>
         <a className="header-cta" href={profile.resume} target="_blank" rel="noreferrer">
           Resume
         </a>

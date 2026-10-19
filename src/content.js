@@ -8,14 +8,19 @@ export const profile = {
   github: 'https://github.com/manian1909',
   linkedin: 'https://www.linkedin.com/in/Himank-Singhvi',
   resume: '/Himank-Singhvi-Resume.pdf',
-  intro:
-    'CS student at IIIT Hyderabad. I build backend systems, ML models and autonomous robots, and I like writing the hard parts from scratch so I actually understand how they work.',
+  intro: 'CS student at IIIT Hyderabad. I build backend systems, ML models and autonomous robots.',
   offline: 'Away from the keyboard: singing, math, physics, cooking and gardening.',
 }
 
 // Where the contact form posts. FormSubmit (formsubmit.co) forwards each message to this address, no backend needed.
 // The first message ever sent triggers a one-time activation email to the address below: click the link in it.
 export const contactEndpoint = `https://formsubmit.co/ajax/${profile.email}`
+
+// The statement that opens the About section.
+export const about = {
+  lead: 'I’m Himank, a third-year CS student in Hyderabad.',
+  rest: 'I like writing the hard parts from scratch, an autodiff engine or a file system, until I understand why they work. Then I ship them properly: tested, deployed and fast.',
+}
 
 export const status = [
   { k: 'Just finished', v: 'SDE intern at Chubb', sub: 'Jun – Jul 2026' },
@@ -47,8 +52,8 @@ export const featured = [
     kind: 'Collaboration',
     org: 'Zigsaw',
     when: '2026',
-    href: 'https://zigsaw.in/',
-    title: 'Picking the top 10 candidates from a huge pool',
+    href: 'https://zigsaw.in/job/',
+    title: 'Finding the top 10 in a huge pool',
     summary:
       'Recruiters can’t read every resume. I designed a retrieval-augmented pipeline that narrows a large pile of candidates down to a short list worth reading, in two passes: a fast search, then a careful one.',
     points: [
@@ -57,6 +62,25 @@ export const featured = [
     ],
     stack: ['RAG', 'Vector embeddings', 'Semantic search', 'LLM reranking'],
     diagram: { type: 'zigsaw' },
+  },
+  {
+    id: 'forge',
+    kind: 'Project',
+    org: 'Python · QLoRA · llama.cpp',
+    when: '2026',
+    href: 'https://github.com/manian1909/forge',
+    linkText: 'See Forge on GitHub',
+    title: 'Forge, an AI assistant on my laptop',
+    summary:
+      'Forge is Qwen3-8B, fine-tuned with QLoRA and squeezed into a 5 GB file that runs offline on a laptop with a 4 GB GPU. Around it I built Jarvis, a terminal agent that lets the model run Python and PowerShell, read and write files, search the web and take voice commands.',
+    points: [
+      'Trained on 9,439 examples (8.67M tokens) of chat, code, function calling and 510 tool-use runs I generated and verified with the real tools, in 7.4 hours on one free Kaggle T4.',
+      'Wrote a benchmark harness that grades the outcome, not the wording: 88% on 34 held-out tasks it was never tuned on.',
+      '15 tools, 364 automated tests, and commands sandboxed to one folder as a low-integrity Windows process.',
+      'About 9 tokens a second on the laptop, with 22 of 36 layers on the GPU and an 8k context.',
+    ],
+    stack: ['Python', 'PyTorch', 'QLoRA', 'llama.cpp', 'LLM agents', 'Benchmarking'],
+    diagram: { type: 'forge' },
   },
   {
     id: 'drone',
@@ -73,7 +97,7 @@ export const featured = [
     ],
     stack: ['ROS2', 'Gazebo', 'Reinforcement learning', 'LiDAR', 'Computer vision'],
     diagram: {
-      type: 'flow',
+      type: 'drone',
       steps: [
         { title: 'Sensors', items: ['LiDAR', 'Camera', 'Radar'] },
         { title: 'Target detection', sub: 'vision-based' },
@@ -188,8 +212,8 @@ export const education = {
 
 export const awards = [
   // JEE 2023: 11,13,325 candidates appeared in JEE Main (NTA); 1,80,372 appeared in both papers of JEE Advanced.
-  { prefix: 'Top', figure: '0.04%', label: 'JEE Main 2023', detail: 'of 11.1 lakh candidates' },
-  { prefix: 'Top', figure: '1.5%', label: 'JEE Advanced 2023', detail: 'of 1.8 lakh candidates' },
+  { prefix: 'AIR', figure: '426', label: 'JEE Main 2023', detail: 'of 11.1 lakh candidates' },
+  { prefix: 'AIR', figure: '2717', label: 'JEE Advanced 2023', detail: 'of 1.8 lakh candidates' },
   { figure: '8', label: 'STSE Class 12', detail: 'Rank' },
   { figure: '95', label: 'STSE Class 10', detail: 'Rank' },
   { figure: 'Gold', label: 'NCSC', detail: 'National-level medal, National Children’s Science Congress', word: true },

@@ -93,7 +93,7 @@ export function RoleMatch() {
   const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <div className="card rolematch">
+    <div className="rolematch" data-ui>
       <div className="rm-in">
         <label htmlFor="rm-jd" className="label">
           Paste a job description

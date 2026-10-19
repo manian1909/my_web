@@ -110,7 +110,6 @@ export function ContactForm() {
   if (state === 'sent') {
     return (
       <div className="cf cf-done" role="status">
-        <span className="label">Sent</span>
         <h3>Thanks{f.name.trim() ? `, ${f.name.trim().split(' ')[0]}` : ''}. Your message is in my inbox.</h3>
         <p>{f.email.trim() ? 'I will reply to the address you gave.' : 'You did not leave an email, so I will not be able to reply. Feel free to send another with one.'}</p>
         <button type="button" className="chip-btn" onClick={reset}>
@@ -130,11 +129,6 @@ export function ContactForm() {
       }}
       noValidate
     >
-      <div className="cf-head">
-        <span className="label">Leave a message</span>
-        <span className="mono dim">Goes straight to my inbox</span>
-      </div>
-
       <div className="cf-topics" role="radiogroup" aria-label="What is this about?">
         {TOPICS.map((t) => (
           <button key={t} type="button" role="radio" aria-checked={f.topic === t} className="chip-btn" aria-pressed={f.topic === t} onClick={() => setF((c) => ({ ...c, topic: t }))}>

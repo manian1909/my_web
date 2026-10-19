@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { hobbies, profile } from '../content'
+import { hobbies } from '../content'
 import { useCanvas } from '../hooks/useCanvas'
 import { fourierScene, gardenScene, gravityScene, kitchenScene, scopeScene } from '../scenes'
 import { Reveal } from './Reveal'
@@ -35,11 +35,11 @@ const KEYS = [
   { n: 'C', f: 523.25, key: 'k' },
 ]
 const SHARPS = [
-  { n: 'C♯', f: 277.18, key: 'w', at: 0 },
-  { n: 'D♯', f: 311.13, key: 'e', at: 1 },
-  { n: 'F♯', f: 369.99, key: 't', at: 3 },
-  { n: 'G♯', f: 415.3, key: 'y', at: 4 },
-  { n: 'A♯', f: 466.16, key: 'u', at: 5 },
+  { n: 'C♯', f: 277.18, key: 'w', at: 0 }, // taste-skill-ignore: a sharp sign, not an emoji
+  { n: 'D♯', f: 311.13, key: 'e', at: 1 }, // taste-skill-ignore: a sharp sign, not an emoji
+  { n: 'F♯', f: 369.99, key: 't', at: 3 }, // taste-skill-ignore: a sharp sign, not an emoji
+  { n: 'G♯', f: 415.3, key: 'y', at: 4 }, // taste-skill-ignore: a sharp sign, not an emoji
+  { n: 'A♯', f: 466.16, key: 'u', at: 5 }, // taste-skill-ignore: a sharp sign, not an emoji
 ]
 
 function Piano() {
@@ -142,7 +142,7 @@ function Epicycles() {
   return (
     <>
       <Stage scene={fourierScene} params={params} label="Spinning circles tracing a shape" className="tall" />
-      <label className="slider mono">
+      <label className="slider">
         <span>Circles: {k}</span>
         <input
           type="range"
@@ -170,27 +170,27 @@ const cards = {
 
 export function Hobbies() {
   return (
-    <section className="section wrap" id="beyond" aria-labelledby="beyond-title">
-      <div className="section-head">
-        <span className="label">Beyond code</span>
-        <Reveal as="h2" className="section-title" id="beyond-title">
-          When I&rsquo;m not coding.
+    <section className="section wrap beyond" id="beyond" aria-labelledby="beyond-title">
+      <ul className="tiles">
+        <Reveal as="li" className="tile tile-head">
+          <h2 className="section-title" id="beyond-title">
+            Away from the keyboard
+          </h2>
+          <p>Singing, math, physics, cooking and gardening. Three of them are playable here.</p>
         </Reveal>
-        <Reveal as="p" className="section-intro" delay={60}>
-          {profile.offline}
-        </Reveal>
-      </div>
-
-      <div className="hobbies">
         {hobbies.map((h, i) => (
-          <Reveal as="article" className={`hobby hobby-${h.id}`} key={h.id} delay={i * 60}>
-            <div className="hobby-art">{cards[h.id].body}</div>
-            <h3>{h.title}</h3>
-            <p>{h.text}</p>
-            {cards[h.id].hint && <p className="hint mono">{cards[h.id].hint}</p>}
+          <Reveal as="li" className={`tile tile-${h.id}`} key={h.id} delay={(i + 1) * 70}>
+            <div className="tile-art" data-ui>
+              {cards[h.id].body}
+            </div>
+            <div className="tile-cap">
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+              {cards[h.id].hint && <p className="hint">{cards[h.id].hint}</p>}
+            </div>
           </Reveal>
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

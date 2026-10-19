@@ -462,30 +462,30 @@ export function Terminal() {
   }
 
   return (
-    <div className="term-wrap">
+    <div className="term-wrap" data-ui>
       <div className="term" onClick={focusInput}>
         <div className="term-bar" aria-hidden="true">
           <i />
           <i />
           <i />
-          <span className="mono">guest@himank: sh</span>
+          <code>guest@himank: sh</code>
         </div>
-        <div className="term-log" ref={logRef} role="log" aria-label="Shell output">
+        <pre className="term-log" ref={logRef} role="log" aria-label="Shell output">
           {lines.map((l) =>
             l.kind === 'cmd' ? (
-              <div key={l.id} className="term-line">
+              <span key={l.id} className="term-line">
                 <span className="term-prompt">{l.prompt}</span> {l.text}
-              </div>
+              </span>
             ) : (
-              <div key={l.id} className={`term-out ${l.kind === 'err' ? 'is-err' : ''}`}>
+              <span key={l.id} className={`term-out ${l.kind === 'err' ? 'is-err' : ''}`}>
                 {l.text}
-              </div>
+              </span>
             ),
           )}
-        </div>
+        </pre>
         <form className="term-form" onSubmit={onSubmit}>
           <label htmlFor="term-input" className="term-prompt">
-            {promptOf(cwd)}
+            <code>{promptOf(cwd)}</code>
           </label>
           <input
             id="term-input"
@@ -506,7 +506,7 @@ export function Terminal() {
       <div className="term-chips" role="group" aria-label="Try a command">
         {SUGGESTIONS.map((c) => (
           <button key={c} type="button" className="chip-btn" disabled={busy} onClick={() => submit(c)}>
-            {c}
+            <code>{c}</code>
           </button>
         ))}
         {busy && (
@@ -515,9 +515,6 @@ export function Terminal() {
           </button>
         )}
       </div>
-      <p className="demo-cap mono">
-        A JavaScript re-creation of the idea, not my actual C shell. Same flavor, though: redirection, aliases, and foreground and background jobs.
-      </p>
     </div>
   )
 }

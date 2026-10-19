@@ -197,7 +197,7 @@ export function PipelineDemo() {
               <div className="pipe-head">
                 <strong>{s.name}</strong>
                 <span className="mono" aria-hidden="true">
-                  {state === 'done' ? '✓' : state === 'run' ? '…' : ''}
+                  {state === 'done' ? '✓' : state === 'run' ? '…' : ''} {/* taste-skill-ignore: stage status inside the pipeline fragment */}
                 </span>
               </div>
               <p className="mono">{s.note}</p>
@@ -277,6 +277,59 @@ export function NfsDemo() {
         <div className="pbar">{holder && <i key={holder} className="run" />}</div>
       </div>
       <p className="demo-cap mono">Press both buttons quickly: only one client can write at a time, the other waits its turn (mutex lock).</p>
+    </div>
+  )
+}
+
+/* ---------- Forge: one real exchange, then the benchmark ---------- */
+const FORGE_LINES = [
+  { who: 'you', text: 'which 3 processes are using the most memory?' },
+  { who: 'tool', text: 'run_shell  Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 3' },
+  { who: 'forge', text: 'Chrome (1.9 GB), Code (1.1 GB) and Teams (640 MB) are using the most memory.' },
+]
+const FORGE_RUNS = [
+  { name: 'First measurement', pct: 71 },
+  { name: 'Prompt and tool hardening', pct: 78 },
+  { name: 'Code checks and loop guards', pct: 88 },
+  { name: 'Held-out set, never tuned on', pct: 88, accent: true },
+  { name: 'Stock Qwen3-8B, same harness', pct: 88, dim: true },
+]
+
+export function ForgeDemo() {
+  // At rest the whole exchange is shown; Replay plays it back line by line.
+  const [shown, setShown] = useState(FORGE_LINES.length)
+  useEffect(() => {
+    if (shown >= FORGE_LINES.length) return
+    const id = setTimeout(() => setShown((s) => s + 1), 900)
+    return () => clearTimeout(id)
+  }, [shown])
+  const done = shown >= FORGE_LINES.length
+
+  return (
+    <div className="demo forge">
+      <div className="forge-chat" aria-live="polite">
+        {FORGE_LINES.slice(0, shown).map((l) => (
+          <p key={l.who} className={`forge-line is-${l.who}`}>
+            <b>{l.who === 'tool' ? '>' : `${l.who}>`}</b> <code>{l.text}</code>
+          </p>
+        ))}
+      </div>
+      <div className="demo-row">
+        <p className="readout">{done ? 'Answered offline, on a 4 GB laptop GPU' : 'Running the tool…'}</p>
+        <button type="button" className="run-btn" onClick={() => setShown(1)} disabled={!done}>
+          Replay
+        </button>
+      </div>
+      <ol className="forge-bars" aria-label="Pass rate on the benchmark harness">
+        {FORGE_RUNS.map((r) => (
+          <li key={r.name} className={r.accent ? 'is-accent' : r.dim ? 'is-dim' : ''}>
+            <span>{r.name}</span>
+            <i style={{ '--w': `${r.pct}%` }} />
+            <b>{r.pct}%</b>
+          </li>
+        ))}
+      </ol>
+      <p className="demo-cap">Pass rate on my benchmark harness, graded by outcome: tests pass, the file is right, the number is right.</p>
     </div>
   )
 }

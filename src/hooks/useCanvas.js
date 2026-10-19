@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 
-export function readColors() {
-  const cs = getComputedStyle(document.documentElement)
+// Reads the theme colours where the canvas sits, so a section can re-map them for its own field.
+export function readColors(el = document.documentElement) {
+  const cs = getComputedStyle(el)
   const g = (n) => cs.getPropertyValue(n).trim()
   return {
     accent: g('--accent-text'),
@@ -25,7 +26,7 @@ export function useCanvas(init, paramsRef) {
     const host = canvas.parentElement
     const ctx = canvas.getContext('2d')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const env = { ctx, canvas, w: 0, h: 0, colors: readColors() }
+    const env = { ctx, canvas, w: 0, h: 0, colors: readColors(host) }
     let scene = null
     let raf = 0
     let running = false
@@ -112,7 +113,7 @@ export function useCanvas(init, paramsRef) {
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()))
     io.observe(host)
     const mo = new MutationObserver(() => {
-      env.colors = readColors()
+      env.colors = readColors(host)
       if (!running) render(0)
     })
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })

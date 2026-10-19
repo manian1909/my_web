@@ -61,7 +61,7 @@ export function GithubPulse() {
     return () => ctl.abort()
   }, [repos])
 
-  if (!repos?.length) return <p className="gh-empty mono dim">Recent repositories are on my GitHub profile.</p>
+  if (!repos?.length) return <p className="gh-empty">GitHub didn&rsquo;t answer just now. My repositories are on <a className="link" href={`https://github.com/${user}`} target="_blank" rel="noreferrer">my GitHub profile</a>.</p>
 
   return (
     <ul className="gh">

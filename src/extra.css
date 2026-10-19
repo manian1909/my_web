@@ -51,8 +51,6 @@
   margin-bottom: 1.2rem;
   border-radius: 16px;
   background-color: var(--bg-inset);
-  background-image: radial-gradient(rgba(var(--ink-rgb), 0.12) 1px, transparent 1px);
-  background-size: 18px 18px;
   overflow: hidden;
 }
 .hobby-art svg {
