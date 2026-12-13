@@ -131,7 +131,7 @@ export function ContactForm() {
     >
       <div className="cf-topics" role="radiogroup" aria-label="What is this about?">
         {TOPICS.map((t) => (
-          <button key={t} type="button" role="radio" aria-checked={f.topic === t} className="chip-btn" aria-pressed={f.topic === t} onClick={() => setF((c) => ({ ...c, topic: t }))}>
+          <button key={t} type="button" role="radio" aria-checked={f.topic === t} className="chip-btn" onClick={() => setF((c) => ({ ...c, topic: t }))}>
             {t}
           </button>
         ))}
