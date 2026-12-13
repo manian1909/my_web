@@ -244,17 +244,17 @@ export const skills = [
   },
 ]
 
-// Photos are open-licence stand-ins (credit = what the footer of the section shows). Swap in your own: { src, credit: '' }.
-const ph = (file, credit) => ({ src: `/media/beyond/${file}`, credit })
+// A hobby with no photos still gets its turn in the tunnel, as text only.
+const me = (file, alt) => ({ src: `/media/beyond/${file}`, alt })
 export const hobbies = [
   { id: 'singing', title: 'Singing', lead: 'Voice on, world off.', text: 'Staying in tune is a feedback loop: hear the error, correct it.',
-    photos: [ph('singing-tanpura-104902.jpg', 'A Lady Playing the Tanpura, Kishangarh, c. 1735, public domain'), ph('physics-pendulum-4cbe87.jpg', 'Metronome by AndonicO, CC BY 2.5'), ph('singing-vintage-microphone-631638.jpg', 'Shure SM61 by Jenkuh, CC0')] },
+    photos: [] },
   { id: 'math', title: 'Math', lead: 'Clean solutions.', text: 'Patterns and proofs, and the quiet click when one finally closes.',
-    photos: [ph('math-mathematical-formulas-blackboard-342258.jpg', 'Pure mathematics formulae, Wallpoper, public domain'), ph('math-mathematical-formulas-blackboard-282caf.jpg', 'Students study an equation by simpleinsomnia, CC BY 2.0'), ph('math-slide-rule-27eec7.jpg', 'MIT Slide Rule Collection by Daderot, CC0')] },
+    photos: [me('me-ranks.jpg', 'JEE coaching poster with my rank'), me('me-certificate.jpg', 'Receiving a maths certificate'), me('me-ranks-2.jpg', 'Selections poster from my JEE batch')] },
   { id: 'physics', title: 'Physics', lead: 'Why things move.', text: 'Orbits, light and the first-principles habit I bring to every build.',
-    photos: [ph('physics-saturn-cassini-756414.jpg', 'Saturn, NASA/JPL/Space Science Institute, public domain'), ph('physics-saturn-cassini-232326.jpg', 'Rings of Saturn, NASA/JPL-Caltech/SSI/Cornell, public domain'), ph('physics-pendulum-721610.jpg', 'Pendulum by Chase Bohannon, CC0')] },
+    photos: [me('me-astronaut.jpg', 'Me in a spacesuit cut-out at a science centre'), me('me-jee-notes.mp4', 'My old JEE physics books and notes')] },
   { id: 'cooking', title: 'Cooking', lead: 'Ingredients in, something good out.', text: 'The same loop as engineering; debugging happens with a spoon.',
-    photos: [ph('cooking-indian-spices-33e022.webp', 'Indian spices, rawpixel, CC0'), ph('cooking-indian-spices-478748.jpg', 'Indian Spices by Ajay Suresh, CC BY 2.0'), ph('cooking-lentils-864385.jpg', 'Red lentils by Fumikas Sagisavas, CC0')] },
+    photos: [me('me-pakode.jpg', 'Pakode I fried'), me('me-palak-paneer.jpg', 'Palak paneer I cooked'), me('me-poha.jpg', 'Poha I made'), me('me-bake.jpg', 'A bake fresh out of the oven')] },
   { id: 'gardening', title: 'Gardening', lead: 'Slow systems.', text: 'Patient work that answers back weeks later, alive.',
-    photos: [ph('gardening-tomato-plant-852540.jpg', 'Tomato plant by George Chernilevsky, CC BY 4.0'), ph('gardening-tomato-plant-852447.jpg', 'Tomato plant by George Chernilevsky, CC BY 4.0'), ph('gardening-watering-can-968485.jpg', 'Watering can for bonsai by Tangopaso, public domain')] },
+    photos: [] },
 ]

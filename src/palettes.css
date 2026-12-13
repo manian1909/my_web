@@ -19,3 +19,31 @@
   --inv-ink-2: #bcc4a6;
   --inv-accent: #b9cf9f;
 }
+
+/* Dark-mode palette: Moss Field. Near-black green ground, deep sage hero, cream and sage ink. */
+:root[data-theme='dark'] {
+  --bg:#12180F;
+  --bg-card:#1A2217;
+  --bg-inset:#1A2217;
+  --ink:#E5E8CE;
+  --ink-2:color-mix(in srgb,#E5E8CE 72%,#12180F);
+  --ink-3:#7E8C74;
+  --rule:color-mix(in srgb,#E5E8CE 10%,#12180F);
+  --rule-strong:color-mix(in srgb,#E5E8CE 18%,#12180F);
+  --accent:#93B08F;
+  --accent-text:#93B08F;
+  --accent-rgb:147, 176, 143;
+  --accent-on:#12180F;
+  --ink-rgb:229, 232, 206;
+  --sim-ink:#E5E8CE;
+  --sim-dim:#7E8C74;
+  --selection:rgba(147, 176, 143,.3);
+  --field:#3D4F39;
+  --field-ink:#141C12;
+  --field-ink-2:#C9CFAA;
+  --inv-bg:#1A2217;
+  --inv-ink:#E5E8CE;
+  --inv-ink-2:color-mix(in srgb,#E5E8CE 70%,#1A2217);
+  --inv-accent:#93B08F;
+  
+}

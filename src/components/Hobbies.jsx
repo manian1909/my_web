@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { hobbies } from '../content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
-// Every photo in order, three per hobby; scrolling the tall section flies the camera through them.
-const shots = hobbies.flatMap((h, i) => h.photos.map((p, k) => ({ ...p, h: i, j: i * 3 + k, k })))
+// Every photo in order (two empty slots for a hobby without photos); scrolling the tall section flies the camera through them.
+const shots = hobbies
+  .flatMap((h, i) => (h.photos.length ? h.photos : [{}, {}]).map((p, k) => ({ ...p, h: i, k: k % 3 })))
+  .map((s, j) => ({ ...s, j }))
 // Where each of a hobby's three photos sits around the centre, mirrored on every other photo.
 const OX = [-1.6, 1.5, -0.2]
 const OY = [-0.9, 0.7, -0.2]
@@ -47,8 +49,7 @@ export function Hobbies() {
   }, [still])
 
   const h = hobbies[now]
-  const credit = h.photos.map((p) => p.credit).join(' · ')
-  return (
+    return (
     <section className="beyond" id="beyond" ref={sec} aria-labelledby="beyond-title">
       <div className="tunnel">
         <div className="tunnel-head">
@@ -58,8 +59,12 @@ export function Hobbies() {
           <p>Five things I do when the drone is charging. Keep scrolling.</p>
         </div>
         {shots.map((s, i) => (
-          <figure className="tunnel-photo" key={s.src} ref={(el) => (figs.current[i] = el)}>
-            <img src={s.src} alt={`${hobbies[s.h].title}: ${s.credit}`} loading="lazy" decoding="async" />
+          <figure className="tunnel-photo" key={i} hidden={!s.src} ref={(el) => (figs.current[i] = el)}>
+            {!s.src ? null : s.src.endsWith('.mp4') ? (
+              <video src={s.src} muted loop autoPlay playsInline aria-label={s.alt} />
+            ) : (
+              <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+            )}
           </figure>
         ))}
         <div className="tunnel-now" aria-live="polite">
@@ -68,7 +73,6 @@ export function Hobbies() {
             {h.lead} {h.text}
           </p>
         </div>
-        {credit && <p className="tunnel-credit">Photo: {credit}</p>}
       </div>
     </section>
   )
