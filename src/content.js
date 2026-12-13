@@ -18,12 +18,12 @@ export const contactEndpoint = `https://formsubmit.co/ajax/${profile.email}`
 
 // The statement that opens the About section.
 export const about = {
-  lead: 'I’m Himank, a third-year CS student in Hyderabad.',
+  lead: 'I’m Himank, a final-year CS student in Hyderabad.',
   rest: 'I like writing the hard parts from scratch, an autodiff engine or a file system, until I understand why they work. Then I ship them properly: tested, deployed and fast.',
 }
 
 export const status = [
-  { k: 'Just finished', v: 'SDE intern at Chubb', sub: 'Jun – Jul 2026' },
+  { k: 'Previously', v: 'SDE intern at Chubb', sub: 'Jun – Jul 2026' },
   { k: 'Currently', v: 'Leading an autonomous drone project', sub: 'Jetson · ZED 2i · ROS 2' },
   { k: 'Graduating', v: 'B.Tech CSE, IIIT Hyderabad', sub: 'Class of 2027' },
 ]
@@ -37,11 +37,11 @@ export const featured = [
     when: 'Jun – Jul 2026',
     title: 'Rebuilding a legacy Java app for the cloud',
     summary:
-      'Chubb’s “Third Party” application was an older Java application that relied on a message queue (MQ). I rebuilt its backend as a Spring Boot microservice with plain, fully synchronous REST APIs, and set it up to deploy on Azure Kubernetes Service (AKS) behind an automated release pipeline.',
+      'A legacy enterprise Java application relied on a message queue (MQ). I rebuilt its backend as a Spring Boot microservice with plain, fully synchronous REST APIs and deployed it to Azure Kubernetes Service (AKS) through the team’s existing release pipelines.',
     points: [
       'Removed the MQ from the flow and converted the backend into a Spring Boot microservice with synchronous REST APIs, which made the app faster. It deploys on AKS.',
-      'Built a Jenkins CI/CD pipeline that runs build, test and deploy automatically, cutting the manual work of a release.',
-      'Configured Dynaflow to orchestrate the pipeline build, making data flow between services more reliable.',
+      'Deployed the service to AKS using the existing Dynaflow and Jenkins pipelines.',
+      'Built a cross-platform agent that works through a legacy .NET codebase.',
       'Used Claude and the GSD workflow to get this done faster, and completed a course on each.',
     ],
     stack: ['Java', 'Spring Boot', 'REST APIs', 'Jenkins', 'Kubernetes (AKS)', 'Dynaflow', 'Claude', 'GSD'],
@@ -78,6 +78,7 @@ export const featured = [
       'Wrote a benchmark harness that grades the outcome, not the wording: 88% on 34 held-out tasks it was never tuned on.',
       '15 tools, 364 automated tests, and commands sandboxed to one folder as a low-integrity Windows process.',
       'About 9 tokens a second on the laptop, with 22 of 36 layers on the GPU and an 8k context.',
+      'Takes requests from my phone over WhatsApp, and logs its own failures: a training loop on the Ada GPU cluster turns them into a new Forge, promoted only if it beats the current one on a 405-case stress test.',
     ],
     stack: ['Python', 'PyTorch', 'QLoRA', 'llama.cpp', 'LLM agents', 'Benchmarking'],
     diagram: { type: 'forge' },
@@ -177,7 +178,7 @@ export const experience = [
     when: 'Jun – Jul 2026',
     org: 'Chubb',
     role: 'Software Development Engineering Intern',
-    note: 'Legacy Java app with MQ → synchronous Spring Boot microservice on AKS, Jenkins CI/CD.',
+    note: 'Legacy Java app with MQ → synchronous Spring Boot microservice on AKS; a cross-platform agent for a legacy .NET codebase.',
     target: 'chubb',
   },
   {
@@ -228,21 +229,21 @@ export const awards = [
   // JEE 2023: 11,13,325 candidates appeared in JEE Main (NTA); 1,80,372 appeared in both papers of JEE Advanced.
   { prefix: 'AIR', figure: '426', label: 'JEE Main 2023', detail: 'of 11.1 lakh candidates' },
   { prefix: 'AIR', figure: '2717', label: 'JEE Advanced 2023', detail: 'of 1.8 lakh candidates' },
+  { figure: 'Dean’s List', label: 'Spring 2026', detail: 'IIIT Hyderabad', word: true },
   { figure: '8', label: 'STSE Class 12', detail: 'Rank' },
   { figure: '95', label: 'STSE Class 10', detail: 'Rank' },
   { figure: 'Gold', label: 'NCSC', detail: 'National-level medal, National Children’s Science Congress', word: true },
-  { figure: 'Dean’s List', label: 'Spring 2026', detail: 'IIIT Hyderabad', word: true },
 ]
 
 export const skills = [
   { group: 'Languages', items: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'Shell scripting', 'SQL', 'HTML', 'CSS'] },
   {
     group: 'Frameworks & libraries',
-    items: ['Spring Boot', 'React Native', 'Next.js', 'Node.js', 'Tailwind CSS', 'Flask', 'NumPy', 'PyTorch'],
+    items: ['Spring Boot', 'REST APIs', 'Microservices', 'React Native', 'Next.js', 'Node.js', 'Tailwind CSS', 'Flask', 'NumPy', 'PyTorch', 'ROS 2', 'TensorRT', 'QLoRA', 'llama.cpp'],
   },
   {
     group: 'Databases & tools',
-    items: ['MongoDB', 'MySQL', 'PostgreSQL', 'Kafka', 'Jenkins', 'Kubernetes', 'Git', 'n8n', 'RAG'],
+    items: ['MongoDB', 'MySQL', 'PostgreSQL', 'Kafka', 'AWS', 'Azure Kubernetes Service (AKS)', 'Jenkins', 'Kubernetes', 'Git', 'n8n', 'RAG'],
   },
 ]
 
