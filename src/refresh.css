@@ -1481,7 +1481,7 @@ a.ledger-row:hover .ledger-go {
   margin-top: calc(-1 * clamp(5rem, 10vw, 8rem) + clamp(2.5rem, 5vw, 4rem));
 }
 .feature-strip .feature-media {
-  flex: var(--ar, 1.6) 1 0;
+  flex: var(--grow, var(--ar, 1.6)) 1 0;
   min-width: 0;
   margin: 0;
 }

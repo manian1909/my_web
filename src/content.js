@@ -82,6 +82,8 @@ export const featured = [
     stack: ['Python', 'PyTorch', 'QLoRA', 'llama.cpp', 'LLM agents', 'Benchmarking'],
     diagram: { type: 'forge' },
     gallery: [
+      { src: '/media/jarvis-music-cmds.jpg', ar: 2.285, alt: 'Jarvis terminal: "play a song for me" starts Kesariya, then "switch to song mode" and "switch to video" answer Song mode and Video mode', caption: 'Asking Jarvis for a song, then switching YouTube Music between song and video.' },
+      { src: '/media/ytm-song-video.jpg', ar: 1.245, alt: 'YouTube Music playing Kesariya, first in Song mode with the album art, then in Video mode with the music video', caption: 'The same track in Song mode, then Video mode.' },
       { src: '/media/jarvis-terminal.jpg', ar: 1.754, alt: 'Jarvis terminal listing background jobs; job 78 sent two PDFs to WhatsApp', caption: 'Jarvis in the terminal: background jobs and tool calls.' },
       { src: '/media/jarvis-whatsapp.jpg', ar: 0.747, alt: 'WhatsApp chat where Jarvis queues a job and sends back two PDF files', caption: 'The same job, sent from my phone over WhatsApp.' },
     ],
@@ -106,7 +108,7 @@ export const featured = [
     media: { src: '/media/trial.mp4', poster: '/media/trial.jpg', ar: 1.778, caption: 'Best field trial so far (12 Dec 2026): live detector output with range and chase commands. Dry run, nothing sent to the flight controller.' },
     gallery: [
       { src: '/media/fig_night.jpg', ar: 1.333, alt: 'Twelve night frames, each with a red box on the target drone, its range and the chase command', caption: 'Night run: boxes, range in metres and the commands it would send.' },
-      { src: '/media/gazebo.jpg', ar: 3.137, alt: 'Gazebo view from behind the chaser next to its onboard camera with a detection box', caption: 'Gazebo: view from behind the chaser and its onboard camera with detector boxes.' },
+      { src: '/media/gazebo.jpg', ar: 3.137, grow: 1.5, alt: 'Gazebo view from behind the chaser next to its onboard camera with a detection box', caption: 'Gazebo: view from behind the chaser and its onboard camera with detector boxes.' },
     ],
     diagram: {
       type: 'drone',

@@ -70,7 +70,7 @@ function Feature({ item }) {
           </Reveal>
         )}
         {item.gallery?.map((g, i) => (
-          <Reveal as="figure" className="feature-media" style={{ '--ar': g.ar }} key={g.src} delay={(i + 1) * 80}>
+          <Reveal as="figure" className="feature-media" style={{ '--ar': g.ar, '--grow': g.grow }} key={g.src} delay={(i + 1) * 80}>
             <img src={g.src} alt={g.alt} loading="lazy" />
             <figcaption>{g.caption}</figcaption>
           </Reveal>
