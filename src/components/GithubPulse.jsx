@@ -71,7 +71,7 @@ export function GithubPulse() {
             <span className="gh-name">
               {r.name} <ArrowUpRight />
             </span>
-            <span className="gh-desc">{r.desc || 'No description'}</span>
+            {r.desc && <span className="gh-desc">{r.desc}</span>}
             <span className="gh-meta mono">
               {r.lang && <span>{r.lang}</span>}
               <span>pushed {ago(r.pushed)}</span>

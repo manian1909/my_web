@@ -9,7 +9,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/Himank-Singhvi',
   resume: '/Himank-Singhvi-Resume.pdf',
   intro: 'CS student at IIIT Hyderabad. I build backend systems, ML models and autonomous robots.',
-  offline: 'Away from the keyboard: singing, math, physics, cooking and gardening.',
+  offline: 'Off the clock: singing, math, physics, cooking and gardening.',
 }
 
 // Where the contact form posts. FormSubmit (formsubmit.co) forwards each message to this address, no backend needed.
@@ -24,7 +24,7 @@ export const about = {
 
 export const status = [
   { k: 'Just finished', v: 'SDE intern at Chubb', sub: 'Jun – Jul 2026' },
-  { k: 'Currently', v: 'Leading an autonomous drone project', sub: 'ROS2 · Gazebo · RL' },
+  { k: 'Currently', v: 'Leading an autonomous drone project', sub: 'Jetson · ZED 2i · ROS 2' },
   { k: 'Graduating', v: 'B.Tech CSE, IIIT Hyderabad', sub: 'Class of 2027' },
 ]
 
@@ -81,6 +81,10 @@ export const featured = [
     ],
     stack: ['Python', 'PyTorch', 'QLoRA', 'llama.cpp', 'LLM agents', 'Benchmarking'],
     diagram: { type: 'forge' },
+    gallery: [
+      { src: '/media/jarvis-terminal.jpg', ar: 1.754, alt: 'Jarvis terminal listing background jobs; job 78 sent two PDFs to WhatsApp', caption: 'Jarvis in the terminal: background jobs and tool calls.' },
+      { src: '/media/jarvis-whatsapp.jpg', ar: 0.747, alt: 'WhatsApp chat where Jarvis queues a job and sends back two PDF files', caption: 'The same job, sent from my phone over WhatsApp.' },
+    ],
   },
   {
     id: 'drone',
@@ -89,20 +93,28 @@ export const featured = [
     when: '2026 – now',
     title: 'A drone that chases another drone',
     summary:
-      'I lead a team building a drone that uses LiDAR, a camera and radar to find a moving target drone and autonomously chase it. Right now it runs in a ROS2 / Gazebo simulation with two drones.',
+      'I lead a team building a drone that finds a moving target drone and chases it on its own. It runs on a Jetson Xavier NX with a ZED 2i stereo camera: a detector finds the target, the depth inside its box gives the range, and a rule-based controller turns that into forward, climb and yaw commands.',
     points: [
-      'Vision-based target detection to find the other drone.',
-      'A reinforcement-learning pursuit policy that learns how to chase a moving target.',
-      'I also manage project logistics, component integration and system planning.',
+      'YOLO11s at 960 px, trained on about 95,000 real images from four public datasets, then fine-tuned on our own footage. Recall on held-out frames of our video went from 0.855 to 0.974; 0.952 mAP50 on 8,053 open test images.',
+      'A leakage audit cut near-duplicate test images from 11.4% to 1.9%, so the test numbers mean something.',
+      'TensorRT FP16 on the Jetson GPU: 31 ms per frame (580 ms on CPU), 10–11 fps end to end. Outdoors at night the target was tracked in 81% of 6,311 frames, out to about 30 m.',
+      'In a ROS 2 + Gazebo world the chaser stayed locked on 95.9–97.5% of the time and never collided; the controller passes all 18 closed-loop test scenarios.',
     ],
-    stack: ['ROS2', 'Gazebo', 'Reinforcement learning', 'LiDAR', 'Computer vision'],
+    stack: ['YOLO11s', 'TensorRT', 'Jetson', 'ZED 2i', 'ROS2', 'Gazebo', 'Computer vision'],
+    href: 'https://github.com/manian1909/drone-chaser-rgb-depth_cam-fusion',
+    linkText: 'Code on GitHub',
+    media: { src: '/media/trial.mp4', poster: '/media/trial.jpg', ar: 1.778, caption: 'Best field trial so far (12 Dec 2026): live detector output with range and chase commands. Dry run, nothing sent to the flight controller.' },
+    gallery: [
+      { src: '/media/fig_night.jpg', ar: 1.333, alt: 'Twelve night frames, each with a red box on the target drone, its range and the chase command', caption: 'Night run: boxes, range in metres and the commands it would send.' },
+      { src: '/media/gazebo.jpg', ar: 3.137, alt: 'Gazebo view from behind the chaser next to its onboard camera with a detection box', caption: 'Gazebo: view from behind the chaser and its onboard camera with detector boxes.' },
+    ],
     diagram: {
       type: 'drone',
       steps: [
-        { title: 'Sensors', items: ['LiDAR', 'Camera', 'Radar'] },
-        { title: 'Target detection', sub: 'vision-based' },
-        { title: 'Pursuit policy', sub: 'reinforcement learning' },
-        { title: 'Chaser drone', sub: 'simulated in ROS2 + Gazebo', accent: true },
+        { title: 'ZED 2i camera', items: ['RGB', 'Depth'] },
+        { title: 'Target detection', sub: 'YOLO11s on the Jetson' },
+        { title: 'Chase controller', sub: 'holds 3.0 – 3.5 m' },
+        { title: 'Chaser drone', sub: 'ROS 2 + Gazebo, field-tested', accent: true },
       ],
     },
   },
@@ -232,10 +244,17 @@ export const skills = [
   },
 ]
 
+// Photos are open-licence stand-ins (credit = what the footer of the section shows). Swap in your own: { src, credit: '' }.
+const ph = (file, credit) => ({ src: `/media/beyond/${file}`, credit })
 export const hobbies = [
-  { id: 'singing', title: 'Singing', text: 'Voice on, world off. My favorite way to reset.' },
-  { id: 'math', title: 'Math', text: 'Patterns, proofs and the satisfaction of a clean solution.' },
-  { id: 'physics', title: 'Physics', text: 'Why things move, orbit and glow. The original first-principles thinking.' },
-  { id: 'cooking', title: 'Cooking', text: 'Ingredients in, something good out. Debugging happens with a spoon.' },
-  { id: 'gardening', title: 'Gardening', text: 'Slow, patient systems that reward you with something alive.' },
+  { id: 'singing', title: 'Singing', lead: 'Voice on, world off.', text: 'Staying in tune is a feedback loop: hear the error, correct it.',
+    photos: [ph('singing-tanpura-104902.jpg', 'A Lady Playing the Tanpura, Kishangarh, c. 1735, public domain'), ph('physics-pendulum-4cbe87.jpg', 'Metronome by AndonicO, CC BY 2.5'), ph('singing-vintage-microphone-631638.jpg', 'Shure SM61 by Jenkuh, CC0')] },
+  { id: 'math', title: 'Math', lead: 'Clean solutions.', text: 'Patterns and proofs, and the quiet click when one finally closes.',
+    photos: [ph('math-mathematical-formulas-blackboard-342258.jpg', 'Pure mathematics formulae, Wallpoper, public domain'), ph('math-mathematical-formulas-blackboard-282caf.jpg', 'Students study an equation by simpleinsomnia, CC BY 2.0'), ph('math-slide-rule-27eec7.jpg', 'MIT Slide Rule Collection by Daderot, CC0')] },
+  { id: 'physics', title: 'Physics', lead: 'Why things move.', text: 'Orbits, light and the first-principles habit I bring to every build.',
+    photos: [ph('physics-saturn-cassini-756414.jpg', 'Saturn, NASA/JPL/Space Science Institute, public domain'), ph('physics-saturn-cassini-232326.jpg', 'Rings of Saturn, NASA/JPL-Caltech/SSI/Cornell, public domain'), ph('physics-pendulum-721610.jpg', 'Pendulum by Chase Bohannon, CC0')] },
+  { id: 'cooking', title: 'Cooking', lead: 'Ingredients in, something good out.', text: 'The same loop as engineering; debugging happens with a spoon.',
+    photos: [ph('cooking-indian-spices-33e022.webp', 'Indian spices, rawpixel, CC0'), ph('cooking-indian-spices-478748.jpg', 'Indian Spices by Ajay Suresh, CC BY 2.0'), ph('cooking-lentils-864385.jpg', 'Red lentils by Fumikas Sagisavas, CC0')] },
+  { id: 'gardening', title: 'Gardening', lead: 'Slow systems.', text: 'Patient work that answers back weeks later, alive.',
+    photos: [ph('gardening-tomato-plant-852540.jpg', 'Tomato plant by George Chernilevsky, CC BY 4.0'), ph('gardening-tomato-plant-852447.jpg', 'Tomato plant by George Chernilevsky, CC BY 4.0'), ph('gardening-watering-can-968485.jpg', 'Watering can for bonsai by Tangopaso, public domain')] },
 ]

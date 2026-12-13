@@ -1,0 +1,21 @@
+/* Light-mode palette: pale sage ivory ground, muted forest sage accent. */
+:root:not([data-theme='dark']) {
+  --bg: #e5e8ce;
+  --bg-inset: #d6dbb9;
+  --bg-card: #e5e8ce;
+  --ink: #1c2619;
+  --ink-2: #45513f;
+  --ink-3: #56624f;
+  --accent: #789575;
+  --accent-text: #4b6748;
+  --accent-on: #13200f;
+  --accent-rgb: 120, 149, 117;
+  --selection: rgba(120, 149, 117, 0.3);
+  --field: #789575;
+  --field-ink: #15210f;
+  --field-ink-2: #e5e8ce;
+  --inv-bg: #26321f;
+  --inv-ink: #e5e8ce;
+  --inv-ink-2: #bcc4a6;
+  --inv-accent: #b9cf9f;
+}

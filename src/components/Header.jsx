@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../content'
-import { HalfMoon } from './Icons'
-import { toggleTheme } from '../theme'
+import ThemeToggle from './ThemeToggle'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 
 const sections = [
@@ -49,9 +48,7 @@ export function Header() {
         <a className="header-cta" href={profile.resume} target="_blank" rel="noreferrer">
           Resume
         </a>
-        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Toggle color theme">
-          <HalfMoon />
-        </button>
+        <ThemeToggle />
       </div>
     </header>
   )

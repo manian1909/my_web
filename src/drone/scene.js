@@ -1,14 +1,16 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
-// A small X-frame quadcopter carrying the project's three sensors, built from plain shapes.
+// A small X-frame quadcopter with the project's ZED 2i camera and Jetson, built from plain shapes.
+// Every part sits in its own group with a direction it flies out along when the model is exploded.
 // Units are metres; the nose points along +Z.
 const ARM = 0.2
 const PROPS = ['fl', 'fr', 'rl', 'rr']
 const MARKS = [
-  { id: 'lidar', node: 'lidar' },
-  { id: 'camera', node: 'camera' },
-  { id: 'radar', node: 'radar' },
+  { id: 'camera', node: 'camera', always: true },
+  { id: 'jetson', node: 'jetson' },
+  { id: 'battery', node: 'battery' },
+  { id: 'fc', node: 'fc' },
 ]
 
 function roundedPlate(w, d, r, h, bevel = 0.003) {
@@ -46,6 +48,18 @@ function bladeGeometry() {
 function buildDrone(mats) {
   const drone = new THREE.Group()
   const named = {}
+  const parts = []
+  // A part group placed at `at`, flying out along `dir` (metres at full explode).
+  const part = (name, at, dir) => {
+    const g = new THREE.Group()
+    g.position.set(...at)
+    g.userData.home = g.position.clone()
+    g.userData.dir = new THREE.Vector3(...dir)
+    drone.add(g)
+    parts.push(g)
+    if (name) named[name] = g
+    return g
+  }
   const add = (parent, geo, mat, pos = [0, 0, 0], name) => {
     const m = new THREE.Mesh(geo, mat)
     m.position.set(...pos)
@@ -56,9 +70,21 @@ function buildDrone(mats) {
 
   // Frame: two thin plates with the arms sandwiched between them, a low canopy on top.
   add(drone, roundedPlate(0.11, 0.15, 0.025, 0.005), mats.frame, [0, -0.012, 0])
-  add(drone, roundedPlate(0.1, 0.14, 0.024, 0.004), mats.frame, [0, 0.012, 0])
-  add(drone, roundedPlate(0.078, 0.11, 0.03, 0.022, 0.008), mats.shell, [0, 0.028, -0.005])
-  add(drone, new THREE.BoxGeometry(0.05, 0.026, 0.09), mats.dark, [0, -0.03, -0.008]) // battery
+  add(part(null, [0, 0.012, 0], [0, 0.05, 0]), roundedPlate(0.1, 0.14, 0.024, 0.004), mats.frame)
+  add(part('canopy', [0, 0.03, -0.005], [0, 0.17, 0]), roundedPlate(0.078, 0.11, 0.03, 0.022, 0.008), mats.shell)
+  const batt = part('battery', [0, -0.03, -0.008], [0, -0.2, -0.03])
+  add(batt, new THREE.BoxGeometry(0.05, 0.026, 0.09), mats.dark)
+  add(batt, new THREE.BoxGeometry(0.051, 0.006, 0.02), mats.accent, [0, 0, 0.03]) // strap
+
+  // Jetson Xavier NX: a board with a finned heatsink, hidden under the canopy until it lifts.
+  const jet = part('jetson', [0, 0.022, -0.005], [0, 0.1, 0])
+  add(jet, new THREE.BoxGeometry(0.062, 0.004, 0.084), mats.board)
+  for (let i = -3; i <= 3; i++) add(jet, new THREE.BoxGeometry(0.0025, 0.012, 0.05), mats.frame, [i * 0.008, 0.008, 0])
+
+  // Cube Orange autopilot: the orange cube on its carrier board, at the rear of the canopy, lifting clear above the Jetson.
+  const fc = part('fc', [0, 0.05, -0.035], [0, 0.24, -0.05])
+  add(fc, new THREE.BoxGeometry(0.046, 0.006, 0.07), mats.dark) // carrier board
+  add(fc, new THREE.BoxGeometry(0.038, 0.038, 0.038), mats.cube, [0, 0.022, 0.008])
 
   const armGeo = new THREE.BoxGeometry(0.018, 0.012, ARM)
   armGeo.translate(0, 0, ARM / 2)
@@ -77,11 +103,12 @@ function buildDrone(mats) {
     arm.rotation.y = angle
     const x = Math.sin(angle) * ARM
     const z = Math.cos(angle) * ARM
-    add(drone, motorGeo, mats.dark, [x, 0.012, z])
-    add(drone, bellGeo, mats.accent, [x, 0.0275, z])
+    const unit = part(`motor-${k}`, [x, 0, z], [Math.sin(angle) * 0.09, 0.08, Math.cos(angle) * 0.09])
+    add(unit, motorGeo, mats.dark, [0, 0.012, 0])
+    add(unit, bellGeo, mats.accent, [0, 0.0275, 0])
     const prop = new THREE.Group()
-    prop.position.set(x, 0.035, z)
-    drone.add(prop)
+    prop.position.set(0, 0.035, 0)
+    unit.add(prop)
     add(prop, hubGeo, mats.dark)
     for (const turn of [0, Math.PI]) {
       const arm = new THREE.Group()
@@ -99,35 +126,26 @@ function buildDrone(mats) {
   const legGeo = new THREE.CylinderGeometry(0.0035, 0.0035, 0.07, 10)
   const skidGeo = new THREE.CylinderGeometry(0.004, 0.004, 0.16, 12)
   skidGeo.rotateX(Math.PI / 2)
+  const gear = part(null, [0, 0, 0], [0, -0.07, 0])
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
-      const leg = add(drone, legGeo, mats.dark, [sx * 0.048, -0.05, sz * 0.045])
+      const leg = add(gear, legGeo, mats.dark, [sx * 0.048, -0.05, sz * 0.045])
       leg.rotation.z = sx * 0.28
     }
-    add(drone, skidGeo, mats.dark, [sx * 0.058, -0.084, 0])
+    add(gear, skidGeo, mats.dark, [sx * 0.058, -0.084, 0])
   }
 
-  // LiDAR: a puck on a short mast, with a lit band where the beam sweeps.
-  add(drone, new THREE.CylinderGeometry(0.008, 0.008, 0.016, 12), mats.dark, [0, 0.046, -0.02])
-  const lidar = new THREE.Group()
-  lidar.position.set(0, 0.066, -0.02)
-  drone.add(lidar)
-  add(lidar, new THREE.CylinderGeometry(0.026, 0.026, 0.026, 36), mats.dark)
-  add(lidar, new THREE.CylinderGeometry(0.0265, 0.0265, 0.007, 36), mats.accent)
-  add(lidar, new THREE.CylinderGeometry(0.022, 0.026, 0.006, 36), mats.dark, [0, 0.016, 0])
-  named.lidar = lidar
+  // ZED 2i: a wide stereo bar under the nose, two lenses looking forward.
+  const zed = part('camera', [0, -0.026, 0.082], [0, 0.05, 0.2])
+  add(zed, new THREE.BoxGeometry(0.11, 0.024, 0.026), mats.dark)
+  add(zed, new THREE.BoxGeometry(0.112, 0.006, 0.027), mats.accent, [0, -0.009, 0])
+  for (const sx of [-1, 1]) {
+    const lens = add(zed, new THREE.CylinderGeometry(0.0075, 0.0075, 0.006, 24), mats.glass, [sx * 0.03, 0.002, 0.014])
+    lens.rotation.x = Math.PI / 2
+  }
+  add(drone, new THREE.BoxGeometry(0.03, 0.02, 0.01), mats.dark, [0, -0.012, 0.068]) // mount
 
-  // Camera: a gimbal ball under the nose.
-  add(drone, new THREE.BoxGeometry(0.03, 0.02, 0.008), mats.dark, [0, -0.024, 0.07])
-  const camera = add(drone, new THREE.SphereGeometry(0.017, 28, 20), mats.shell, [0, -0.042, 0.075], 'camera')
-  const lens = add(camera, new THREE.CylinderGeometry(0.0085, 0.0085, 0.008, 24), mats.glass, [0, 0, 0.015])
-  lens.rotation.x = Math.PI / 2
-
-  // Radar: a flat panel facing forward on the front of the frame.
-  const radar = add(drone, new THREE.BoxGeometry(0.05, 0.026, 0.006), mats.dark, [0, 0.006, 0.083], 'radar')
-  add(radar, new THREE.BoxGeometry(0.042, 0.018, 0.002), mats.accent, [0, 0, 0.0035])
-
-  return { drone, named }
+  return { drone, named, parts }
 }
 
 export function mountDrone(host, labels, { still = false } = {}) {
@@ -154,8 +172,10 @@ export function mountDrone(host, labels, { still = false } = {}) {
     prop: new THREE.MeshStandardMaterial({ roughness: 0.45, side: THREE.DoubleSide }),
     disc: new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }),
     glass: new THREE.MeshStandardMaterial({ color: 0x0a0d10, roughness: 0.05, metalness: 0.6 }),
+    board: new THREE.MeshStandardMaterial({ color: 0x1f5136, roughness: 0.6, metalness: 0.1 }),
+    cube: new THREE.MeshStandardMaterial({ color: 0xe8711c, roughness: 0.45, metalness: 0.15 }),
   }
-  const { drone, named } = buildDrone(mats)
+  const { drone, named, parts } = buildDrone(mats)
   const rig = new THREE.Group()
   rig.add(drone)
   scene.add(rig)
@@ -174,6 +194,7 @@ export function mountDrone(host, labels, { still = false } = {}) {
   recolor()
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 50)
+  let ex = 0 // explode amount, 0 = assembled, 1 = fully apart
   const size = () => {
     const w = host.clientWidth
     const h = host.clientHeight
@@ -184,10 +205,10 @@ export function mountDrone(host, labels, { still = false } = {}) {
     const fit = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.min(1, camera.aspect)
     const az = THREE.MathUtils.degToRad(28)
     const el = THREE.MathUtils.degToRad(20)
-    camera.position.set(Math.sin(az) * Math.cos(el) * fit, Math.sin(el) * fit, Math.cos(az) * Math.cos(el) * fit)
-    camera.lookAt(0, -0.01, 0)
+    eye.set(Math.sin(az) * Math.cos(el) * fit, Math.sin(el) * fit, Math.cos(az) * Math.cos(el) * fit)
     camera.updateProjectionMatrix()
   }
+  const eye = new THREE.Vector3()
   size()
 
   // Drag turns the model; when left alone it yaws slowly.
@@ -207,6 +228,25 @@ export function mountDrone(host, labels, { still = false } = {}) {
     if (still) render(0)
   }
   const up = () => (dragging = null)
+  // Wheel over the model takes it apart (down) and puts it back (up). The page scrolls on only when a fresh
+  // gesture starts at an end and pushes past it, so trackpad momentum never leaks into a page scroll mid-gesture.
+  let manual = null
+  let lastWheel = -1e9
+  let passing = false
+  const wheel = (e) => {
+    const cur = manual ?? ex
+    const next = Math.min(1, Math.max(0, cur + e.deltaY * 0.0015))
+    const now = performance.now()
+    if (now - lastWheel > 300) passing = next === cur
+    lastWheel = now
+    if (passing) return
+    e.preventDefault()
+    if (next === cur) return
+    manual = next
+    lastInput = t
+    if (still) { ex = manual; render(0) }
+  }
+  canvas.addEventListener('wheel', wheel, { passive: false })
   canvas.addEventListener('pointerdown', down)
   canvas.addEventListener('pointermove', move)
   canvas.addEventListener('pointerup', up)
@@ -222,12 +262,32 @@ export function mountDrone(host, labels, { still = false } = {}) {
       if (!el || !node) continue
       node.getWorldPosition(v).project(camera)
       el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px)`
+      el.style.opacity = mark.always ? 1 : Math.min(1, Math.max(0, (ex - 0.45) * 4))
     }
+  }
+
+  // Scroll drives the explode: apart while the model sits mid-screen, assembled as it enters and leaves.
+  const ease = (x) => x * x * (3 - 2 * x)
+  const target = () => {
+    const r = host.getBoundingClientRect()
+    const off = Math.abs((r.top + r.height / 2) / window.innerHeight - 0.5) * 2 // 0 centred, 1 at an edge
+    return ease(Math.min(1, Math.max(0, (0.85 - off) / 0.6)))
+  }
+  const place = () => {
+    parts.forEach((g, i) => {
+      // later parts start a little later, so it comes apart in sequence rather than all at once
+      const k = ease(Math.min(1, Math.max(0, ex * 1.35 - (i % 6) * 0.06)))
+      g.position.copy(g.userData.home).addScaledVector(g.userData.dir, k)
+    })
+    camera.position.copy(eye).multiplyScalar(1 + ex * 0.45)
+    camera.lookAt(0, -0.01 - ex * 0.01, 0)
   }
 
   let t = 0
   const render = (dt) => {
     t += dt
+    if (!still) ex += ((manual ?? target()) - ex) * Math.min(1, dt * 8)
+    place()
     if (!dragging && t - lastInput > 2.5 && !still) yaw += dt * 0.25
     rig.rotation.set(pitch, yaw, 0)
     if (!still) {
@@ -262,7 +322,11 @@ export function mountDrone(host, labels, { still = false } = {}) {
   }
   render(0)
 
-  const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()))
+  const io = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) return start()
+    manual = null // back to scroll-driven once it leaves the screen
+    stop()
+  })
   io.observe(host)
   const ro = new ResizeObserver(() => {
     size()
@@ -284,6 +348,7 @@ export function mountDrone(host, labels, { still = false } = {}) {
     canvas.removeEventListener('pointermove', move)
     canvas.removeEventListener('pointerup', up)
     canvas.removeEventListener('pointercancel', up)
+    canvas.removeEventListener('wheel', wheel)
     drone.traverse((o) => o.isMesh && o.geometry.dispose())
     Object.values(mats).forEach((m) => m.dispose())
     env.dispose()

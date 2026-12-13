@@ -420,7 +420,7 @@ button {
 .more-card:hover {
   border-color: var(--rule-strong);
 }
-.feature:nth-child(even) .feature-visual {
+.feature:nth-of-type(even) .feature-visual {
   order: -1;
 }
 .feature-text {
@@ -902,7 +902,7 @@ a.ledger-row:hover .ledger-go {
   .feature {
     grid-template-columns: minmax(0, 1fr);
   }
-  .feature:nth-child(even) .feature-visual {
+  .feature:nth-of-type(even) .feature-visual {
     order: 0;
   }
   .feature-visual {

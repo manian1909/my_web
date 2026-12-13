@@ -164,23 +164,18 @@ kbd {
   transform: translateY(0) scale(0.97);
 }
 .theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-right: -10px;
+  display: block;
+  width: 64px;
+  height: 38px;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 99px;
   background: transparent;
-  color: inherit;
-  transition: transform 0.3s var(--ease);
+  cursor: pointer;
 }
-.theme-toggle:hover {
-  transform: rotate(180deg);
-}
-.theme-toggle svg {
-  width: 18px;
-  height: 18px;
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 .progress {
   z-index: 60;
@@ -396,7 +391,7 @@ button.tag:active {
 }
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
   padding: 0;
@@ -405,7 +400,7 @@ button.tag:active {
   background: none;
   overflow: visible;
 }
-.feature:nth-child(even) .feature-visual {
+.feature:nth-of-type(even) .feature-visual {
   order: 0;
 }
 .feature:hover {
@@ -420,12 +415,6 @@ button.tag:active {
   border-radius: 0;
   background: var(--bg-inset);
 }
-.feature:nth-child(3n + 2) .feature-visual {
-  min-height: 44svh;
-}
-.feature:nth-child(3n) .feature-visual {
-  min-height: 60svh;
-}
 .feature-ui {
   width: 100%;
   max-width: 560px;
@@ -434,11 +423,6 @@ button.tag:active {
 @media (min-width: 1100px) {
   .feature-ui {
     zoom: 1.18;
-  }
-  /* The text column runs longer than the demo; the demo stays beside it while it is read. */
-  .feature-visual {
-    position: sticky;
-    top: 88px;
   }
 }
 .feature h3 {
@@ -511,9 +495,13 @@ button.tag:active {
 }
 .more-row {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 6fr);
-  gap: 0.5rem 2rem;
-  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.35rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.more-row .more-text {
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 .more-row h4 {
   font-family: var(--display);
@@ -539,7 +527,7 @@ button.tag:active {
 }
 .lab-row {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
 }
@@ -547,7 +535,7 @@ button.tag:active {
   margin-top: clamp(5rem, 10vw, 8rem);
 }
 .lab-row.is-flipped {
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 .lab-row.is-flipped .lab-text {
   order: 2;
@@ -611,8 +599,8 @@ button.tag:active {
 }
 .gh a {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto;
-  gap: 0.5rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1.5rem;
   align-items: baseline;
   padding: 1rem 1.25rem;
   border: 0;
@@ -740,7 +728,7 @@ a.ledger-row:hover .ledger-go {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(2rem, 5vw, 5rem);
-  align-items: end;
+  align-items: start;
   margin-top: clamp(5rem, 9vw, 7rem);
 }
 .edu-photo {
@@ -863,77 +851,125 @@ a.ledger-row:hover .ledger-go {
   border-radius: 999px;
 }
 
-/* ---------- Beyond code: a wall of tiles ---------- */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+/* ---------- Beyond code: a photo tunnel you scroll through ---------- */
+.beyond {
+  position: relative;
+  height: 520vh;
+  padding: 0;
+  max-width: none;
 }
-.tile {
+.tunnel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #1f2a1a; /* stays dark in both themes: photos read best on it */
+  color: #e5e8ce;
+  perspective: 600px;
+}
+.tunnel-head {
+  position: absolute;
+  z-index: 3;
+  top: clamp(5rem, 11vh, 7rem);
+  left: var(--gutter, clamp(16px, 5.5vw, 80px));
+  right: var(--gutter, clamp(16px, 5.5vw, 80px));
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
-  min-height: 26rem;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  background: var(--bg-inset);
-  color: var(--ink);
+  gap: 2rem;
+  align-items: baseline;
 }
-/* Each tile re-maps the theme tokens so the toys draw in that tile's colours. */
-/* The opening tile carries the heading on the page ground; the rest share one quiet fill. */
-.tile-head {
-  justify-content: flex-end;
-  background: transparent;
-  padding-left: 0;
-}
-.tile-head .section-title {
-  margin: 0 0 1rem;
+.tunnel-head .section-title {
   font-size: var(--fs-h2);
 }
-.tile-head p {
-  max-width: 28ch;
+.tunnel-head p {
+  max-width: 30ch;
+  opacity: 0.8;
 }
-.tile .stage,
-.tile .keys {
-  background: transparent;
+.tunnel-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(44vw, 520px);
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  opacity: 0;
+  will-change: transform, opacity;
 }
-.tile-art {
-  flex: 1;
-  display: grid;
-  align-content: center;
-  min-height: 0;
-  margin: -0.5rem -0.5rem 0;
+.tunnel-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.tile .stage {
-  height: 230px;
+.tunnel-now {
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter, clamp(16px, 5.5vw, 80px));
+  bottom: 7vh;
 }
-.tile .stage.scope {
-  height: 84px;
+.tunnel-now h3 {
+  font: 780 clamp(3rem, 8vw, 7rem) / 0.9 var(--display);
+  letter-spacing: -0.045em;
 }
-.tile .keys {
-  height: 120px;
+.tunnel-now p {
+  max-width: 38ch;
+  margin-top: 0.6rem;
+  opacity: 0.85;
 }
-.tile .slider {
-  padding-inline: 0.5rem;
-  color: inherit;
-  font-size: var(--fs-small);
+.tunnel-credit {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter, clamp(16px, 5.5vw, 80px));
+  bottom: 7vh;
+  max-width: 24ch;
+  font-size: 0.75rem;
+  text-align: right;
+  opacity: 0.55;
 }
-.tile-cap h3 {
-  font-family: var(--display);
-  font-size: var(--fs-lead);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+@media (max-width: 760px) {
+  .tunnel-head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .tunnel-photo {
+    width: 72vw;
+  }
+  .tunnel-now {
+    bottom: 15vh;
+  }
+  .tunnel-credit {
+    left: var(--gutter, 16px);
+    right: auto;
+    bottom: 2vh;
+    text-align: left;
+    max-width: none;
+  }
 }
-.tile-cap p {
-  margin-top: 0.3rem;
-  font-size: var(--fs-small);
-  color: inherit;
-}
-.tile-cap .hint {
-  margin-top: 0.5rem;
-  color: var(--accent-text);
-  font-weight: 550;
+/* Reduced motion: no flight, just the photos in a grid. */
+@media (prefers-reduced-motion: reduce) {
+  .beyond {
+    height: auto;
+  }
+  .tunnel {
+    position: static;
+    height: auto;
+    padding: 8rem var(--gutter, 16px) 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .tunnel-head,
+  .tunnel-now,
+  .tunnel-credit {
+    position: static;
+    grid-column: 1 / -1;
+  }
+  .tunnel-photo {
+    position: static;
+    width: auto;
+    opacity: 1;
+    transform: none !important;
+  }
 }
 
 /* ---------- Contact: the email as display type ---------- */
@@ -1203,8 +1239,8 @@ a.ledger-row:hover .ledger-go {
     max-width: 68ch;
   }
   .feature-visual,
-  .feature:nth-child(3n + 2) .feature-visual,
-  .feature:nth-child(3n) .feature-visual {
+  .feature:nth-of-type(3n + 2) .feature-visual,
+  .feature:nth-of-type(3n) .feature-visual {
     min-height: 0;
   }
   .lab-row,
@@ -1221,9 +1257,6 @@ a.ledger-row:hover .ledger-go {
   .ledger-role,
   .ledger-note {
     grid-column: 2;
-  }
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 760px) {
@@ -1275,21 +1308,15 @@ a.ledger-row:hover .ledger-go {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
   }
+  .more-row .more-text {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .awards ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .skills-cols {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .tiles {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .tile {
-    aspect-ratio: auto;
-    min-height: 0;
-  }
-  .tile-head {
-    padding-block: 3.5rem 1.75rem;
   }
   .gh a {
     grid-template-columns: minmax(0, 1fr);
@@ -1445,3 +1472,84 @@ a.ledger-row:hover .ledger-go {
     animation: none;
   }
 }
+
+/* ---------- Project media: one row, every picture the same height, none cropped ---------- */
+.feature-strip {
+  display: flex;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: calc(-1 * clamp(5rem, 10vw, 8rem) + clamp(2.5rem, 5vw, 4rem));
+}
+.feature-strip .feature-media {
+  flex: var(--ar, 1.6) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.feature-strip video,
+.feature-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar, 1.6);
+  object-fit: cover;
+  background: var(--bg-inset);
+}
+@media (max-width: 700px) {
+  .feature-strip {
+    flex-direction: column;
+  }
+}
+/* The sample label gets its own line so the three samples sit together on one row. */
+.rm-samples > .mono {
+  flex-basis: 100%;
+}
+
+/* Repo rows: name and meta on one line, the description under them across the row. */
+.gh-list {
+  width: 100%;
+}
+.gh .gh-desc {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.gh .gh-meta {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (max-width: 760px) {
+  .gh .gh-desc,
+  .gh .gh-meta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+/* In its half of the row the matcher reads top to bottom: paste, then results. */
+.lab .rolematch {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lab .rm-out {
+  min-height: 9rem;
+}
+
+/* Lab follows the project pattern: page ground, demo on the inset panel */
+.lab { background: var(--bg); }
+.lab-ui {
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--bg-inset);
+}
+.lab .rolematch { padding: 0; background: transparent; }
+.lab .rm-out { background: var(--bg); }
+.lab-ui.reveal.is-in { transform: none; }
+.lab-text > :first-child { margin-top: 0; }
+/* Panels run the full height of their row: tops and bottoms line up with the text */
+.feature > .feature-visual,
+.lab-row > .lab-ui { align-self: stretch; }
+.lab-row > .lab-ui { display: grid; align-content: center; }
+.gh-row > .gh-list {
+  align-self: stretch;
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  background: var(--bg-inset);
+}
+.gh-row > .gh-list .gh a { background: var(--bg); }
+
+/* Symbiote theme toggle: the button handles input, the component only animates */
+.theme-toggle tg-symbiote { display: block; width: 100%; height: 100%; pointer-events: none; background: transparent !important; }

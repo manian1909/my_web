@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const MARKS = [
-  { id: 'lidar', label: 'LiDAR' },
-  { id: 'camera', label: 'Camera' },
-  { id: 'radar', label: 'Radar' },
+  { id: 'camera', label: 'ZED 2i' },
+  { id: 'jetson', label: 'Jetson Xavier NX' },
+  { id: 'battery', label: 'Battery' },
+  { id: 'fc', label: 'Cube Orange' },
 ]
 
-// A code-built quadcopter carrying the project's three sensors.
+// A code-built quadcopter carrying the project's ZED 2i camera and Jetson; it comes apart as you scroll past.
 // three.js loads only when this comes near the screen; without WebGL the parent shows the pipeline instead.
 export function DroneModel({ onFail }) {
   const host = useRef(null)
@@ -46,14 +47,14 @@ export function DroneModel({ onFail }) {
 
   return (
     <div className={`drone3d is-${state}`} ref={host}>
-      <canvas role="img" aria-label="A 3D quadcopter carrying a LiDAR on top, a camera underneath and a radar at the nose. Drag to turn it." />
+      <canvas role="img" aria-label="A 3D quadcopter with a ZED 2i stereo camera under the nose and a Jetson under the canopy. It comes apart as you scroll; the mouse wheel over it pulls it apart and back. Drag to turn it." />
       {MARKS.map((m) => (
         <span key={m.id} className="drone3d-mark" ref={(n) => (labels.current[m.id] = n)} aria-hidden="true">
           {m.label}
         </span>
       ))}
       <p className="demo-cap">
-        Drag to turn it. A simple model of a chaser drone and where its three sensors sit, not my team&rsquo;s exact airframe.
+        Scroll over it to pull it apart and back together; drag to turn it. A simple model of the chaser and where its parts sit, not my team&rsquo;s exact airframe.
       </p>
     </div>
   )

@@ -19,6 +19,7 @@ function Feature({ item }) {
   const lit = matchesLens(lens, item.stack)
   const still = useReducedMotion()
   return (
+    <>
     <article className={`feature feature-${item.id} ${lens && !lit ? 'is-dim' : ''}`} id={item.id} aria-labelledby={`${item.id}-title`}>
       <Reveal className="feature-visual" delay={120}>
         <div className="feature-ui" data-ui>
@@ -26,14 +27,6 @@ function Feature({ item }) {
         </div>
       </Reveal>
       <div className="feature-text">
-        {item.media && (
-          <Reveal as="figure" className="feature-media">
-            <video autoPlay={!still} muted loop playsInline preload="metadata" poster={item.media.poster} width="854" height="480" aria-hidden="true">
-              <source src={item.media.src} type="video/webm" />
-            </video>
-            <figcaption>{item.media.caption}</figcaption>
-          </Reveal>
-        )}
         <Reveal as="h3" id={`${item.id}-title`}>
           {item.title}
         </Reveal>
@@ -66,6 +59,25 @@ function Feature({ item }) {
         </Reveal>
       </div>
     </article>
+    {(item.media || item.gallery) && (
+      <div className="feature-strip">
+        {item.media && (
+          <Reveal as="figure" className="feature-media" style={{ '--ar': item.media.ar }}>
+            <video autoPlay={!still} muted loop playsInline controls preload="metadata" poster={item.media.poster}>
+              <source src={item.media.src} />
+            </video>
+            <figcaption>{item.media.caption}</figcaption>
+          </Reveal>
+        )}
+        {item.gallery?.map((g, i) => (
+          <Reveal as="figure" className="feature-media" style={{ '--ar': g.ar }} key={g.src} delay={(i + 1) * 80}>
+            <img src={g.src} alt={g.alt} loading="lazy" />
+            <figcaption>{g.caption}</figcaption>
+          </Reveal>
+        ))}
+      </div>
+    )}
+    </>
   )
 }
 
@@ -125,12 +137,11 @@ export function Work() {
 
       <section className="section lab" id="lab" aria-labelledby="lab-title">
         <div className="wrap">
-          <Reveal as="h2" className="section-title" id="lab-title">
-            Try it yourself
-          </Reveal>
-
           <div className="lab-row">
             <div className="lab-text">
+              <Reveal as="h2" className="section-title" id="lab-title">
+                Try it yourself
+              </Reveal>
               <Reveal as="h3" className="block-title">
                 Does my work fit your role?
               </Reveal>

@@ -8,6 +8,7 @@ import './extra.css'
 import './demos.css'
 import './additions.css'
 import './refresh.css'
+import './palettes.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
